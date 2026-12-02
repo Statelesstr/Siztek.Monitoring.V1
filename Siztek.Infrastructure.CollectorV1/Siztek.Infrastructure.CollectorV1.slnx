@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Collector.Configurator/Collector.Configurator.csproj" Id="a56d1785-1327-4ce6-bcd0-5cc78c41f666" />
+  <Project Path="Collector.Core/Collector.Core.csproj" Id="64df4842-7cb0-4b2f-9688-4b09987bcce5" />
+  <Project Path="Infrastructure.CollectorV1/Infrastructure.CollectorV1.csproj" />
+</Solution>

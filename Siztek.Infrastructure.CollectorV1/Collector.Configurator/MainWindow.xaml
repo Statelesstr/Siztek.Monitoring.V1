@@ -1,0 +1,171 @@
+<Window x:Class="Collector.Configurator.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Siztek Collector V1 — İlk Kurulum" Height="800" Width="920"
+        MinHeight="570" MinWidth="700" WindowStartupLocation="CenterScreen" Background="#F4F6FA">
+    <Grid Margin="25">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <StackPanel Grid.Row="0" Margin="0,0,0,15">
+            <TextBlock Text="Siztek Infrastructure Collector" FontSize="25" FontWeight="Bold" Foreground="#173052"/>
+            <TextBlock x:Name="StepTitle" Text="Adım 1 / 8  •  Central kimlik TXT dosyası" Margin="0,8,0,0" Foreground="#53657A"/>
+        </StackPanel>
+        <Border Grid.Row="1" Background="White" CornerRadius="12" Padding="22">
+            <Grid>
+                <Grid x:Name="IdentityPage">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                        <Button Content="TXT Dosyası Seç..." Click="ChooseTxt_Click" Padding="18,9"/>
+                        <TextBlock x:Name="FileNameText" Text="Henüz dosya seçilmedi" Margin="16,0,0,0" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                    </StackPanel>
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock Text="Central'dan gelen bilgiler (salt okunur)" FontWeight="SemiBold" Margin="0,0,0,12"/>
+                            <TextBlock Text="Müşteri ID"/><TextBox x:Name="CustomerIdBox" IsReadOnly="True" Margin="0,3,0,9" Padding="7"/>
+                            <TextBlock Text="Müşteri adı"/><TextBox x:Name="CustomerNameBox" IsReadOnly="True" Margin="0,3,0,9" Padding="7"/>
+                            <TextBlock Text="Lokasyon ID"/><TextBox x:Name="SiteIdBox" IsReadOnly="True" Margin="0,3,0,9" Padding="7"/>
+                            <TextBlock Text="Lokasyon adı"/><TextBox x:Name="SiteNameBox" IsReadOnly="True" Margin="0,3,0,9" Padding="7"/>
+                            <TextBlock Text="Collector ID"/><TextBox x:Name="CollectorIdBox" IsReadOnly="True" Margin="0,3,0,9" Padding="7"/>
+                            <TextBlock Text="Collector adı"/><TextBox x:Name="CollectorNameBox" IsReadOnly="True" Margin="0,3,0,9" Padding="7"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+                <Grid x:Name="SftpPage" Visibility="Collapsed">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <TextBlock x:Name="IdentitySummary" FontWeight="SemiBold" Margin="0,0,0,16" TextWrapping="Wrap"/>
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock Text="SFTP sunucusu (IP veya host adı)"/><TextBox x:Name="HostBox" Margin="0,3,0,11" Padding="7"/>
+                            <TextBlock Text="Port"/><TextBox x:Name="PortBox" Text="22" Margin="0,3,0,11" Padding="7"/>
+                            <TextBlock Text="Uzak kök klasör"/><TextBox x:Name="RootBox" Text="/Incoming" Margin="0,3,0,11" Padding="7"/>
+                            <TextBlock Text="SFTP kullanıcı adı"/><TextBox x:Name="UserBox" Margin="0,3,0,11" Padding="7"/>
+                            <TextBlock Text="SFTP şifresi"/><PasswordBox x:Name="PasswordInput" Margin="0,3,0,11" Padding="7"/>
+                            <TextBlock Text="IP örneği: 192.168.1.20   •   Host örneği: sftp.example.test   •   http:// veya https:// yazmayın."
+                                       TextWrapping="Wrap" Foreground="#53657A"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+                <Grid x:Name="DiscoveryPage" Visibility="Collapsed">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                    <StackPanel Grid.Row="0" Margin="0,0,0,12">
+                        <TextBlock Text="Keşif yapılacak ağların varsayılan ağ geçidi (Gateway) IP adreslerini giriniz" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                        <TextBlock Text="Her gateway adresinin ilk üç oktetinden /24 subnet oluşturulur. Yalnızca eklediğiniz ağlar taranır; gerçek ağ maskesi /24 değilse ağın tamamı taranmayabilir." Foreground="#53657A" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                        <ScrollViewer MaxHeight="130" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="DiscoverySubnetRows"/></ScrollViewer>
+                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                            <Button x:Name="AddSubnetButton" Content="+ Gateway Ekle" Click="AddSubnetButton_Click" Padding="10,6"/>
+                            <Button x:Name="DiscoverButton" Content="Keşfi Başlat" Click="DiscoverButton_Click" Padding="15,9" Margin="12,0,0,0"/>
+                            <TextBlock x:Name="DiscoverySummary" Text="Henüz keşif yapılmadı." Margin="14,0,0,0" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <TextBlock x:Name="DiscoveryResultsHeader" Grid.Row="1" Visibility="Collapsed" Text="Erişilebilir cihazlar — izlemek istediklerinizi işaretleyin (Collection başlamaz)" Margin="0,0,0,8" FontWeight="SemiBold"/>
+                    <ListBox x:Name="DiscoveryLiveList" Grid.Row="2" Visibility="Collapsed" IsEnabled="False"/>
+                    <DataGrid Grid.Row="2" x:Name="ActiveDevicesGrid" Visibility="Collapsed" AutoGenerateColumns="False" IsReadOnly="False" CanUserAddRows="False" HeadersVisibility="Column" >
+                        <DataGrid.Columns>
+                            <DataGridCheckBoxColumn Header="Seç" Binding="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="55"/><DataGridTextColumn Header="Tür" Binding="{Binding Category}" Width="*"/>
+                            <DataGridTextColumn Header="Cihaz" Binding="{Binding HostName}" Width="*"/>
+                            <DataGridTextColumn Header="IP" Binding="{Binding IPAddress}" Width="*"/>
+                            <DataGridTextColumn Header="Kanıt" Binding="{Binding Evidence}" Width="2*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <StackPanel x:Name="DiscoverySelectionPanel" Grid.Row="3" Visibility="Collapsed" Margin="0,10,0,0">
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8"><Button Content="Tümünü Seç" Click="SelectAllActive_Click" Padding="10,5"/><Button Content="Seçimi Kaldır" Click="ClearActiveSelection_Click" Padding="10,5" Margin="8,0,0,0"/><TextBlock x:Name="SelectionCountText" Text="Seçilen: 0" Margin="12,0,0,0" VerticalAlignment="Center"/></StackPanel>
+                        <StackPanel Orientation="Horizontal" Visibility="Collapsed" Margin="0,8,0,0"><CheckBox x:Name="ShowOtherDevices" Content="Diğer sistemleri göster (tahmini envanter / doğrulanamayan AD kayıtları)" Checked="ShowOtherDevices_Changed" Unchecked="ShowOtherDevices_Changed"/><Button Content="Diğerlerinin Tümünü Seç" Click="SelectAllOther_Click" Margin="14,0,0,0" Padding="8,4"/><Button Content="Diğerlerinin Seçimini Kaldır" Click="ClearOtherSelection_Click" Margin="8,0,0,0" Padding="8,4"/></StackPanel>
+                        <DataGrid x:Name="OtherDevicesGrid" Visibility="Collapsed" Height="170" IsReadOnly="False" AutoGenerateColumns="False" CanUserAddRows="False" Margin="0,8,0,0">
+                            <DataGrid.Columns>
+                                <DataGridCheckBoxColumn Header="Seç" Binding="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="55"/>
+                                <DataGridTextColumn Header="Tür" Binding="{Binding Category}" Width="*"/>
+                                <DataGridTextColumn Header="Cihaz" Binding="{Binding HostName}" Width="*"/>
+                                <DataGridTextColumn Header="IP" Binding="{Binding IPAddress}" Width="*"/>
+                                <DataGridTextColumn Header="Erişim / Açıklama" Binding="{Binding Evidence}" Width="2*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Grid>
+                <Grid x:Name="FinalPage" Visibility="Collapsed">
+                    <StackPanel>
+                        <TextBlock Text="Adım 7 / 8 — Kimlik doğrulama ve gerçek envanter testi" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,12"/>
+                        <TextBlock x:Name="FinalSummary" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                        <TextBlock Text="Seçilen her cihazda kayıtlı hesapla gerçek yönetim oturumu ve envanter okuma testi yapılır. Başarısız cihaz varsa Collector başlatılamaz. Desteklenmeyen cihazlar yalnızca envanterde kalır." TextWrapping="Wrap" Foreground="#53657A"/>
+                        <TextBlock x:Name="ValidationSummary" TextWrapping="Wrap" Margin="0,14,0,0"/>
+                    </StackPanel>
+                </Grid>
+                <Grid x:Name="SuccessPage" Visibility="Collapsed">
+                    <StackPanel VerticalAlignment="Center" Margin="12">
+                        <TextBlock Text="✓ Collector kurulumu tamamlandı" FontSize="25" FontWeight="Bold" Foreground="#176E43" Margin="0,0,0,18"/>
+                        <TextBlock x:Name="SuccessSummary" TextWrapping="Wrap" FontSize="15" LineHeight="26"/>
+                        <TextBlock Text="Windows servisi otomatik başlatılacak şekilde kaydedildi. İlk CSV/SFTP döngüsü ayrıca Central üzerinden doğrulanmalıdır." TextWrapping="Wrap" Foreground="#53657A" Margin="0,20,0,0"/>
+                    </StackPanel>
+                </Grid>
+                <Grid x:Name="CredentialsPage" Visibility="Collapsed">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <TextBlock x:Name="CredentialHeading" Grid.Row="0" FontSize="19" FontWeight="SemiBold" Margin="0,0,0,12"/>
+                    <StackPanel Grid.Row="1" Margin="0,0,0,12">
+                        <RadioButton x:Name="CommonMode" Content="Tüm seçili cihazlar için ortak hesap" IsChecked="True" Checked="CredentialMode_Changed" Margin="0,0,0,9"/>
+                        <RadioButton x:Name="SeparateMode" Content="Her cihaz için ayrı hesap" Checked="CredentialMode_Changed"/>
+                    </StackPanel>
+                    <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <StackPanel x:Name="WindowsProtocolPanel" Visibility="Collapsed" Margin="0,0,0,12">
+                                <TextBlock Text="Windows veri toplama yöntemi" Margin="0,0,0,4"/>
+                                <ComboBox x:Name="WindowsProtocolBox" SelectedIndex="0" Height="30">
+                                    <ComboBoxItem Content="Otomatik: WMI, başarısızsa WinRM" Tag="Auto"/>
+                                    <ComboBoxItem Content="Yalnızca WMI" Tag="WMI"/>
+                                    <ComboBoxItem Content="Yalnızca WinRM" Tag="WinRM"/>
+                                </ComboBox>
+                            </StackPanel>
+                            <StackPanel x:Name="CommonCredentialsPanel">
+                                <TextBlock Text="Kullanıcı adı"/><TextBox x:Name="CommonUserBox" Padding="8" Margin="0,4,0,12"/>
+                                <TextBlock Text="Şifre"/><PasswordBox x:Name="CommonPasswordBox" Padding="8" Margin="0,4,0,12"/>
+                                <TextBlock x:Name="WinRmHint" Text="Windows için geçerli kullanıcı adı ve şifre giriniz. Bağlantı doğrulaması CPU/disk envanterini de okur." TextWrapping="Wrap" Foreground="#53657A"/>
+                            </StackPanel>
+                            <ItemsControl x:Name="IndividualCredentialList" Visibility="Collapsed">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border BorderBrush="#DDE3EB" BorderThickness="1" CornerRadius="7" Padding="12" Margin="0,0,0,10">
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Label}" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                                                <ComboBox SelectedValuePath="Tag" SelectedValue="{Binding Protocol, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                          Height="30" Margin="0,0,0,6">
+                                                    <ComboBox.Style>
+                                                        <Style TargetType="ComboBox">
+                                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding IsWindows}" Value="True">
+                                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </ComboBox.Style>
+                                                    <ComboBoxItem Content="WMI → WinRM (Auto)" Tag="Auto"/>
+                                                    <ComboBoxItem Content="WMI" Tag="WMI"/>
+                                                    <ComboBoxItem Content="WinRM" Tag="WinRM"/>
+                                                </ComboBox>
+                                                <TextBlock Text="Kullanıcı adı"/><TextBox Text="{Binding UserName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Padding="7" Margin="0,3,0,8"/>
+                                                <TextBlock Text="Şifre"/><PasswordBox PasswordChanged="IndividualPassword_Changed" Tag="{Binding}" Padding="7"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </Grid>
+        </Border>
+        <StackPanel Grid.Row="2" Margin="0,13,0,0">
+            <TextBlock x:Name="StatusText" TextWrapping="Wrap" Foreground="#40526A" Margin="0,0,0,7"/>
+            <DockPanel LastChildFill="False">
+                <Button x:Name="BackButton" Content="Geri" Visibility="Collapsed" Click="BackButton_Click" Padding="17,10" DockPanel.Dock="Left"/>
+                <Button x:Name="NextButton" Content="SFTP Ayarlarına Geç" Click="NextButton_Click" IsEnabled="False" Padding="17,10" DockPanel.Dock="Right"/>
+                <Button x:Name="DiscoveryBackButton" Content="SFTP Ekranına Dön" Visibility="Collapsed" Click="DiscoveryBackButton_Click" Padding="17,10" DockPanel.Dock="Left"/>
+                <Button x:Name="DiscoveryNextButton" Content="Seçilenlerle Devam Et" Visibility="Collapsed" Click="DiscoveryNext_Click" Padding="17,10" DockPanel.Dock="Right"/>
+                <Button x:Name="CredentialBackButton" Content="Önceki Adım" Visibility="Collapsed" Click="CredentialBack_Click" Padding="17,10" DockPanel.Dock="Left"/>
+                <Button x:Name="CredentialNextButton" Content="Kaydet ve Devam Et" Visibility="Collapsed" Click="CredentialNext_Click" Padding="17,10" DockPanel.Dock="Right"/>
+                <Button x:Name="ValidateCredentialsButton" Content="Kimlik Bilgilerini Doğrula" Visibility="Collapsed" Click="ValidateCredentialsButton_Click" Padding="17,10" Margin="0,0,10,0" DockPanel.Dock="Right"/>
+                <Button x:Name="ActivateButton" Content="Collector'ı Başlat" Visibility="Collapsed" IsEnabled="False" Click="ActivateButton_Click" Padding="17,10" DockPanel.Dock="Right"/>
+                <Button x:Name="FinalBackButton" Content="Cihaz Seçimine Dön" Visibility="Collapsed" Click="FinalBackButton_Click" Padding="17,10" DockPanel.Dock="Left"/>
+                <Button x:Name="FinishButton" Content="Bitir" Visibility="Collapsed" Click="FinishButton_Click" Padding="20,10" DockPanel.Dock="Right"/>
+                <Button x:Name="TestButton" Content="Bağlantıyı Test Et ve Kaydet" Click="TestButton_Click" Visibility="Collapsed" Padding="17,10" DockPanel.Dock="Right"/>
+            </DockPanel>
+        </StackPanel>
+    </Grid>
+</Window>

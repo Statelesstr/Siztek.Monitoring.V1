@@ -1,0 +1,59 @@
+<Window x:Class="Collector.Configurator.RediscoveryWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Siztek Collector - Rediscover Inventory" Height="680" Width="970" MinWidth="760" MinHeight="530"
+ WindowStartupLocation="CenterOwner" Background="#F5F7FA">
+ <Grid Margin="18">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <TextBlock FontSize="20" FontWeight="SemiBold" Text="Rediscover Inventory" Margin="0,0,0,10"/>
+  <StackPanel Grid.Row="1" Margin="0,0,0,10">
+   <TextBlock Text="Gateway IPs (/24), comma-separated (same input as initial installation):" Margin="0,0,0,5"/>
+   <DockPanel><Button x:Name="DiscoverButton" Content="Start Discovery" Width="150" Height="32" DockPanel.Dock="Right" Margin="12,0,0,0" Click="Discover_Click"/>
+    <TextBox x:Name="SubnetsBox" Height="32" VerticalContentAlignment="Center" ToolTip="Example: 192.0.2.1,198.51.100.1"/></DockPanel>
+  </StackPanel>
+  <DockPanel Grid.Row="2" Margin="0,0,0,8">
+   <CheckBox x:Name="ShowOtherBox" Content="Show unverified / other devices" Checked="ShowOther_Changed" Unchecked="ShowOther_Changed" DockPanel.Dock="Right" VerticalAlignment="Center"/>
+   <TextBlock x:Name="SummaryText" Text="Existing selections are preserved until you save." TextWrapping="Wrap"/>
+  </DockPanel>
+  <DataGrid x:Name="DevicesGrid" Grid.Row="3" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="False"
+   HeadersVisibility="Column" SelectionMode="Single" Background="White" RowHeight="29">
+   <DataGrid.Columns>
+    <DataGridCheckBoxColumn Header="Monitor" Binding="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="75"/>
+    <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="135" IsReadOnly="True"/>
+    <DataGridTextColumn Header="Host" Binding="{Binding HostName}" Width="*" IsReadOnly="True"/>
+    <DataGridTextColumn Header="IP" Binding="{Binding IPAddress}" Width="135" IsReadOnly="True"/>
+    <DataGridTextColumn Header="State" Binding="{Binding State}" Width="175" IsReadOnly="True"/>
+   </DataGrid.Columns>
+  </DataGrid>
+  <!-- Inventory review is displayed inside the Rediscovery window, never in a MessageBox. -->
+  <DataGrid x:Name="ReviewGrid" Grid.Row="3" Visibility="Collapsed" AutoGenerateColumns="False"
+   CanUserAddRows="False" IsReadOnly="True" HeadersVisibility="Column"
+   Background="White" RowHeight="29" HorizontalScrollBarVisibility="Auto">
+   <DataGrid.Columns>
+    <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="135"/>
+    <DataGridTextColumn Header="Host" Binding="{Binding HostName}" Width="170"/>
+    <DataGridTextColumn Header="Primary IP" Binding="{Binding PrimaryIP}" Width="135"/>
+    <DataGridTextColumn Header="Other IP Addresses" Binding="{Binding OtherIPs}" Width="180"/>
+    <DataGridTextColumn Header="IP Query Status" Binding="{Binding Status}" Width="*" MinWidth="210">
+     <DataGridTextColumn.ElementStyle>
+      <Style TargetType="TextBlock">
+       <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+       <Setter Property="ToolTip" Value="{Binding Status}"/>
+      </Style>
+     </DataGridTextColumn.ElementStyle>
+    </DataGridTextColumn>
+   </DataGrid.Columns>
+  </DataGrid>
+  <DockPanel Grid.Row="4" Margin="0,12,0,0">
+   <TextBlock x:Name="StatusText" VerticalAlignment="Center" TextWrapping="Wrap" MaxWidth="560"/>
+   <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" HorizontalAlignment="Right">
+    <Button Content="Cancel" Width="95" Height="34" Margin="5,0" Click="Cancel_Click"/>
+    <StackPanel x:Name="ReviewActions" Orientation="Horizontal" Visibility="Collapsed">
+     <Button x:Name="BackToSelectionButton" Content="Back to Selection" Width="140" Height="34" Margin="5,0" Click="BackToSelection_Click"/>
+     <Button x:Name="ConfirmInventoryButton" Content="Approve Inventory" Width="140" Height="34" Margin="5,0" Click="ConfirmInventory_Click"/>
+    </StackPanel>
+    <Button x:Name="SaveButton" Content="Save Selection" Width="140" Height="34" Margin="5,0" IsEnabled="False" Click="Save_Click"/>
+   </StackPanel>
+  </DockPanel>
+ </Grid>
+</Window>

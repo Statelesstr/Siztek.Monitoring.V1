@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Central.DB.Insert.Service/Central.DB.Insert.Service.csproj" />
+  <Project Path="Siztek.Infrastructure.Dashboard/Siztek.Infrastructure.Dashboard.csproj" />
+</Solution>

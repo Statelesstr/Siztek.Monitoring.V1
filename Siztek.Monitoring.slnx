@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/CentralV1/">
+    <Project Path="Siztek.Infrastructure.CentralV1/Central.DB.Insert.Service/Central.DB.Insert.Service.csproj" />
+    <Project Path="Siztek.Infrastructure.CentralV1/Siztek.Infrastructure.AlertV1/Siztek.Infrastructure.AlertV1.csproj" />
+    <Project Path="Siztek.Infrastructure.CentralV1/Siztek.Infrastructure.Dashboard/Siztek.Infrastructure.Dashboard.csproj" />
+  </Folder>
+  <Folder Name="/CollectorV1/">
+    <Project Path="Siztek.Infrastructure.CollectorV1/Collector.Configurator/Collector.Configurator.csproj" />
+    <Project Path="Siztek.Infrastructure.CollectorV1/Collector.Core/Collector.Core.csproj" />
+    <Project Path="Siztek.Infrastructure.CollectorV1/Infrastructure.CollectorV1/Infrastructure.CollectorV1.csproj" />
+  </Folder>
+</Solution>

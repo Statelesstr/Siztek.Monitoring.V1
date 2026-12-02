@@ -1,0 +1,790 @@
+.legacy-root *{box-sizing:border-box}
+.legacy-root{margin:0;background:#f3f6f8;color:#17212b;font:14px Inter,Segoe UI,Arial,sans-serif}
+.legacy-root .top{height:76px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 32px;border-bottom:1px solid #dfe6ea}
+.legacy-root .brand{display:flex;gap:15px;align-items:center}
+.legacy-root .brand img{width:92px}
+.legacy-root .brand b{display:block;font-size:18px}
+.legacy-root .brand span, .legacy-root .online span, .legacy-root small{display:block;color:#70808d;font-size:12px;margin-top:3px}
+.legacy-root .headright{display:flex;align-items:center;gap:20px}
+.legacy-root .headright label{font-size:11px;color:#70808d;text-transform:uppercase;font-weight:700}
+.legacy-root .headright select{display:block;margin-top:4px;min-width:210px;border:1px solid #ccd6dc;border-radius:7px;padding:8px;background:#fff}
+.legacy-root .online{display:flex;align-items:center;gap:9px}
+.legacy-root .online i{width:9px;height:9px;background:#24a148;border-radius:50%;box-shadow:0 0 0 4px #e4f5e9}
+.legacy-root .online b{display:block;font-size:13px}
+.legacy-root .headright button{border:1px solid #ccd6dc;background:#fff;border-radius:7px;padding:9px 13px;cursor:pointer}
+.legacy-root nav{height:49px;background:#17212b;padding:0 32px;display:flex;align-items:stretch;gap:3px}
+.legacy-root nav button{border:0;background:transparent;color:#aeb9c2;padding:0 20px;font-weight:600;cursor:pointer;border-bottom:3px solid transparent}
+.legacy-root nav button:hover{color:#fff}
+.legacy-root nav button.active{color:#fff;border-bottom-color:#38a0c9;background:#202d38}
+.legacy-root main{padding:28px 32px;max-width:1600px;margin:auto}
+.legacy-root .title{margin-bottom:20px}
+.legacy-root .title h1{margin:0;font-size:25px}
+.legacy-root .title p{margin:5px 0 0;color:#70808d}
+.legacy-root .cards{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:20px}
+.legacy-root .card{background:#fff;border:1px solid #e0e7eb;border-radius:9px;padding:17px;border-top:3px solid #8b99a3}
+.legacy-root .card span{font-size:11px;font-weight:700;color:#667985;letter-spacing:.4px}
+.legacy-root .card strong{font-size:29px;display:block;margin:7px 0}
+.legacy-root .card small{margin:0}
+.legacy-root .card.ok{border-top-color:#24a148}
+.legacy-root .card.warn{border-top-color:#d99a00}
+.legacy-root .card.crit{border-top-color:#d83b3b}
+.legacy-root .twocol{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;margin-bottom:18px}
+.legacy-root .panel{background:#fff;border:1px solid #e0e7eb;border-radius:9px;padding:20px;margin-bottom:18px}
+.legacy-root .panel h2{font-size:16px;margin:0 0 16px}
+.legacy-root .tablewrap{overflow:auto}
+.legacy-root table{border-collapse:collapse;width:100%}
+.legacy-root th{text-align:left;font-size:10px;color:#758590;text-transform:uppercase;letter-spacing:.5px;padding:9px 10px;border-bottom:1px solid #dfe6ea}
+.legacy-root td{padding:11px 10px;border-bottom:1px solid #edf1f3;vertical-align:top}
+.legacy-root td b{font-size:13px}
+.legacy-root .badge{display:inline-block;padding:4px 8px;border-radius:12px;font-size:10px;font-weight:800;text-transform:uppercase;background:#edf1f3;color:#647681}
+.legacy-root .badge.ok{background:#e5f5ea;color:#19713a}
+.legacy-root .badge.warn{background:#fff2cf;color:#936600}
+.legacy-root .badge.crit{background:#fde7e7;color:#b42323}
+.legacy-root .badge.big{font-size:12px;padding:7px 12px}
+.legacy-root .list .item{display:flex;gap:11px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #edf1f3}
+.legacy-root .item div{flex:1}
+.legacy-root .item small{margin-top:4px}
+.legacy-root .hwgrid{display:grid;gap:8px}
+.legacy-root .hw{display:flex;align-items:center;justify-content:space-between;border:1px solid #e5eaed;border-radius:7px;padding:12px}
+.legacy-root .devicehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.legacy-root .devicehead h2{margin:0}
+.legacy-root .devicehead p{margin:4px 0;color:#70808d}
+.legacy-root .componentgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.legacy-root .component{border:1px solid #e5eaed;border-radius:7px;padding:11px;min-height:90px}
+.legacy-root .component span{display:block;color:#758590;font-size:10px;text-transform:uppercase}
+.legacy-root .component b{display:block;margin:4px 0}
+.legacy-root .component em{font-style:normal;font-size:10px;font-weight:800}
+.legacy-root .component em.ok{color:#19713a}
+.legacy-root .component em.warn{color:#936600}
+.legacy-root .component em.crit{color:#b42323}
+.legacy-root .component small{white-space:normal;overflow-wrap:anywhere}
+.legacy-root .emptyPage{height:390px;background:#fff;border:1px dashed #cbd5db;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#71818d;text-align:center}
+.legacy-root .emptyPage h2{color:#17212b;margin:8px}
+.legacy-root .emptyPage p{max-width:520px}
+.legacy-root .emptyIcon{font-size:46px;color:#9eabb4}
+.legacy-root .subtabs{display:flex;gap:5px;margin-bottom:12px}
+.legacy-root .subtabs button{border:1px solid #d4dde2;background:#fff;padding:8px 15px;border-radius:6px;cursor:pointer}
+.legacy-root .subtabs button.active{background:#17212b;color:#fff;border-color:#17212b}
+.legacy-root .message{max-width:500px;white-space:normal}
+.legacy-root .empty{text-align:center;color:#7b8992;padding:25px}
+.legacy-root footer{max-width:1600px;margin:0 auto;padding:12px 32px 28px;color:#8a98a1;font-size:11px}
+.legacy-root footer span{float:right}
+@media (max-width:1000px){.legacy-root .cards{grid-template-columns:repeat(2,1fr)}
+.legacy-root .twocol{grid-template-columns:1fr}
+.legacy-root .componentgrid{grid-template-columns:repeat(2,1fr)}
+.legacy-root .headright label{display:none}
+.legacy-root nav{overflow:auto;padding:0 10px}
+.legacy-root nav button{padding:0 12px}
+.legacy-root .top{padding:0 15px}
+.legacy-root main{padding:20px 15px}}
+.legacy-root .hwstatus{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.legacy-root .hwstatus small{color:#718096;font-size:11px;white-space:nowrap}
+.legacy-root .panelhint{margin:-8px 0 18px;color:#718096;font-size:12px}
+.legacy-root .problemgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 24px}
+.legacy-root .homeTitle{margin-bottom:16px}
+.legacy-root .homeCards{margin-bottom:16px}
+.legacy-root .problemsPanel{min-height:205px;margin-bottom:16px}
+.legacy-root .panelhead{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.legacy-root .panelhead h2{margin-bottom:5px}
+.legacy-root .panelhead .panelhint{margin:0}
+.legacy-root .affected{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:#526571;background:#eef3f5;border-radius:15px;padding:6px 10px;white-space:nowrap}
+.legacy-root .problemList{margin-top:10px}
+.legacy-root .problemrow{display:grid;grid-template-columns:10px minmax(170px,.8fr) minmax(250px,1.4fr) 72px;gap:12px;align-items:center;min-height:46px;border-top:1px solid #edf1f3}
+.legacy-root .problemrow:first-child{border-top:0}
+.legacy-root .problemdot{width:8px;height:8px;border-radius:50%}
+.legacy-root .problemdot.crit{background:#d83b3b}
+.legacy-root .problemdot.warn{background:#d99a00}
+.legacy-root .problemmain b{display:block;font-size:13px}
+.legacy-root .problemmain small{margin-top:2px}
+.legacy-root .problemdetail{font-size:12px;color:#536672;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.legacy-root .linkbtn, .legacy-root .summaryHead button{border:0;background:transparent;color:#277da1;font-weight:700;font-size:11px;cursor:pointer;padding:5px}
+.legacy-root .problemempty{height:115px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#71818d}
+.legacy-root .problemempty b{color:#41515d;margin-bottom:5px}
+.legacy-root .viewall{text-align:right;border-top:1px solid #edf1f3;padding-top:10px;color:#277da1;font-size:11px;font-weight:700}
+.legacy-root .homeGrid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(190px,1fr);gap:16px}
+.legacy-root .summaryBox{background:#fff;border:1px solid #e0e7eb;border-radius:9px;padding:18px 20px;min-width:0}
+.legacy-root .summaryHead{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #edf1f3;padding-bottom:11px;margin-bottom:8px}
+.legacy-root .summaryHead h2{font-size:15px;margin:0}
+.legacy-root .statrow{height:31px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f1f4f5;color:#667985;font-size:12px}
+.legacy-root .statrow:last-child{border-bottom:0}
+.legacy-root .statrow b{font-size:13px;color:#17212b}
+.legacy-root .critText{color:#b42323!important}
+.legacy-root .warnText{color:#936600!important}
+.legacy-root .okText{color:#19713a!important}
+.legacy-root .smallValue{font-size:11px!important;font-weight:700!important;max-width:175px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.legacy-root .noDataBox{display:flex;flex-direction:column}
+.legacy-root .noDataInner{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#87959e}
+.legacy-root .noDataInner strong{font-size:18px;letter-spacing:1px;color:#9aa7af}
+.legacy-root .noDataInner span{font-size:11px;margin-top:7px}
+.legacy-root .homeGrid+.panel{margin-top:16px}
+@media (max-width:1100px){.legacy-root .homeGrid{grid-template-columns:repeat(2,1fr)}
+.legacy-root .problemrow{grid-template-columns:10px minmax(160px,.8fr) 1fr 60px}}
+@media (max-width:720px){.legacy-root .homeGrid{grid-template-columns:1fr}
+.legacy-root .problemrow{grid-template-columns:10px 1fr 55px}
+.legacy-root .problemdetail{display:none}
+.legacy-root .affected{display:none}}
+.legacy-root main{width:min(1600px,100%);min-height:calc(100vh - 170px)}
+.legacy-root .title{display:flex;align-items:flex-end;justify-content:space-between;min-height:50px}
+.legacy-root .title h1{letter-spacing:-.35px}
+.legacy-root .card{background:linear-gradient(145deg,#fff 0%,#f8fbfc 100%);box-shadow:0 4px 14px rgba(23,33,43,.035);transition:transform .15s ease,box-shadow .15s ease}
+.legacy-root .card:hover{transform:translateY(-1px);box-shadow:0 7px 18px rgba(23,33,43,.06)}
+.legacy-root .fourCards{grid-template-columns:repeat(4,1fr)}
+.legacy-root .panel, .legacy-root .summaryBox{box-shadow:0 5px 18px rgba(23,33,43,.035)}
+.legacy-root .dataPanel{padding:0;overflow:hidden}
+.legacy-root .dataPanel>.panelhead, .legacy-root .dataPanel>.inventoryToolbar{padding:18px 20px 12px;margin:0}
+.legacy-root .panelhead.simple{border-bottom:1px solid #edf1f3}
+.legacy-root .panelhead.simple h2{margin:0 0 4px}
+.legacy-root .panelhead.simple .panelhint{margin:0}
+.legacy-root .dataPanel .tablewrap{padding:0 8px 8px}
+.legacy-root .dataPanel table tbody tr:hover{background:#f8fbfc}
+.legacy-root .windowsTable th:nth-child(1){width:23%}
+.legacy-root .windowsTable th:nth-child(2){width:10%}
+.legacy-root .windowsTable th:nth-child(3), .legacy-root .windowsTable th:nth-child(4), .legacy-root .windowsTable th:nth-child(5){width:18%}
+.legacy-root .windowsTable td{vertical-align:middle;padding-top:14px;padding-bottom:14px}
+.legacy-root .metercell{min-width:130px}
+.legacy-root .meterline{display:flex;align-items:center;gap:9px}
+.legacy-root .meter{height:8px;flex:1;min-width:70px;background:#e9eef1;border-radius:20px;overflow:hidden;box-shadow:inset 0 1px 2px rgba(23,33,43,.08)}
+.legacy-root .meter i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#3e9cc0,#247ca0)}
+.legacy-root .meter i.warn{background:linear-gradient(90deg,#efbd4f,#d99a00)}
+.legacy-root .meter i.crit{background:linear-gradient(90deg,#ec6a6a,#c93232)}
+.legacy-root .metervalue{min-width:44px;text-align:right;font-size:12px}
+.legacy-root .metercell small{margin-top:4px}
+.legacy-root .inventoryToolbar{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;border-bottom:1px solid #edf1f3}
+.legacy-root .inventoryToolbar h2{margin:0 0 4px}
+.legacy-root .inventoryToolbar .panelhint{margin:0}
+.legacy-root .inventoryFilters{display:flex;gap:8px}
+.legacy-root .inventoryFilters select, .legacy-root .inventoryFilters input{height:36px;border:1px solid #ccd6dc;border-radius:7px;background:#fff;padding:0 10px;color:#263642}
+.legacy-root .inventoryFilters input{width:250px}
+.legacy-root .typepill{display:inline-block;border-radius:12px;padding:4px 8px;background:#edf4f7;color:#35596a;font-size:10px;font-weight:800;white-space:nowrap}
+.legacy-root .inventoryTable td{vertical-align:middle}
+.legacy-root .inventoryTable td:nth-child(1){min-width:185px}
+.legacy-root .inventoryTable td:nth-child(4){min-width:160px}
+.legacy-root .inventoryTable td:nth-child(5){min-width:170px}
+.legacy-root .tablecount{text-align:right;color:#71818d;font-size:11px;padding:0 18px 13px}
+.legacy-root .homeCards{grid-template-columns:repeat(5,1fr)}
+.legacy-root .problemsPanel{min-height:0;padding:16px 20px}
+.legacy-root .problemempty{height:72px}
+.legacy-root .problemrow{min-height:42px}
+.legacy-root .homeGrid{grid-auto-rows:180px}
+.legacy-root .summaryBox{background:linear-gradient(150deg,#fff 0%,#f9fbfc 100%)}
+.legacy-root .device{padding:18px 20px}
+.legacy-root .componentgrid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px}
+.legacy-root .component{background:linear-gradient(145deg,#fff,#fafcfd);min-height:82px}
+.legacy-root .devicehead{padding-bottom:12px;border-bottom:1px solid #edf1f3}
+.legacy-root .hwstatus .badge.big{min-width:78px;text-align:center}
+.legacy-root #eventTable td{vertical-align:middle}
+.legacy-root .message{line-height:1.35}
+.legacy-root .subtabs{background:#eaf0f3;padding:4px;border-radius:8px;width:max-content}
+.legacy-root .subtabs button{border:0;background:transparent}
+.legacy-root .subtabs button.active{box-shadow:0 2px 5px rgba(23,33,43,.12)}
+.legacy-root .emptyPage{background:linear-gradient(145deg,#fff,#f7fafb);min-height:440px;height:auto;box-shadow:0 5px 18px rgba(23,33,43,.035)}
+@media (max-width:1200px){.legacy-root .inventoryToolbar{align-items:stretch;flex-direction:column}
+.legacy-root .inventoryFilters{width:100%}
+.legacy-root .inventoryFilters input{flex:1}
+.legacy-root .metercell{min-width:105px}
+.legacy-root .fourCards{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:800px){.legacy-root .homeCards{grid-template-columns:repeat(2,1fr)}
+.legacy-root .inventoryFilters{flex-direction:column}
+.legacy-root .inventoryFilters input, .legacy-root .inventoryFilters select{width:100%}
+.legacy-root .fourCards{grid-template-columns:1fr 1fr}
+.legacy-root .metercell{min-width:95px}}
+.legacy-root .problemrow{grid-template-columns:10px minmax(190px,.8fr) minmax(240px,1.25fr) 125px}
+.legacy-root .linkbtn{white-space:nowrap}
+.legacy-root .hwDevice{padding:18px 20px}
+.legacy-root .hwSummary{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin:4px 0 14px}
+.legacy-root .hwMini{border:1px solid #e3e9ed;border-radius:8px;padding:11px 12px;background:linear-gradient(145deg,#fff,#f8fbfc);min-width:0}
+.legacy-root .hwMini span{display:block;font-size:9px;text-transform:uppercase;color:#73838e;letter-spacing:.35px}
+.legacy-root .hwMini b{display:block;margin:5px 0 2px;font-size:12px}
+.legacy-root .hwMini small{font-size:10px}
+.legacy-root .hwMini.ok{border-top:3px solid #2aa65a}
+.legacy-root .hwMini.warn{border-top:3px solid #d99a00}
+.legacy-root .hwMini.crit{border-top:3px solid #d83b3b}
+.legacy-root .hwMini.na{border-top:3px solid #a7b3ba}
+.legacy-root .hwMini.ok b{color:#19713a}
+.legacy-root .hwMini.warn b{color:#936600}
+.legacy-root .hwMini.crit b{color:#b42323}
+.legacy-root .hwStrip{display:flex;align-items:stretch;gap:8px;border:1px solid #e6ecef;border-radius:8px;padding:10px 12px;margin-bottom:14px;background:#fbfcfd;overflow:auto}
+.legacy-root .hwStrip>b{display:flex;align-items:center;min-width:90px;font-size:12px}
+.legacy-root .hwStrip>span{min-width:145px;padding-left:10px;border-left:1px solid #e5eaed}
+.legacy-root .hwStrip strong{display:block;font-size:11px}
+.legacy-root .hwStrip small{font-size:10px}
+.legacy-root .hwIssues{border:1px solid #e4eaed;border-radius:8px;overflow:hidden}
+.legacy-root .hwSectionTitle{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#f7fafb;border-bottom:1px solid #e5eaed}
+.legacy-root .hwSectionTitle b{font-size:12px}
+.legacy-root .hwSectionTitle span{font-size:10px;color:#70808d}
+.legacy-root .hwIssue{display:grid;grid-template-columns:10px 1fr auto;gap:10px;align-items:center;padding:10px 12px;border-top:1px solid #edf1f3}
+.legacy-root .hwIssue:first-of-type{border-top:0}
+.legacy-root .hwIssue b{display:block;font-size:12px}
+.legacy-root .hwIssue small{font-size:10px}
+.legacy-root .hwIssue em{font-style:normal;font-size:10px;font-weight:800;text-transform:uppercase}
+.legacy-root .hwIssue em.crit{color:#b42323}
+.legacy-root .hwIssue em.warn{color:#936600}
+.legacy-root .hwHealthy{padding:15px;color:#19713a;font-size:12px}
+.legacy-root .hwFooter{display:flex;align-items:center;justify-content:space-between;padding:10px 2px 0;color:#7b8992;font-size:10px}
+.legacy-root .hwFooter button{border:0;background:transparent;color:#277da1;font-weight:700;cursor:pointer}
+.legacy-root .hwAllComponents{display:none;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid #edf1f3}
+.legacy-root .hwAllComponents.open{display:grid}
+.legacy-root .component.compact{min-height:72px;padding:9px}
+.legacy-root .inventoryTable .typepill{font-size:9px}
+@media (max-width:1200px){.legacy-root .hwSummary{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:720px){.legacy-root .hwSummary{grid-template-columns:repeat(2,1fr)}
+.legacy-root .problemrow{grid-template-columns:10px 1fr 115px}}
+.legacy-root .eventSummaryLine{display:flex;align-items:center;gap:8px;padding:2px 2px 14px;color:#64748b;font-size:13px}
+.legacy-root .eventSummaryLine b{font-size:18px;color:#0f172a}
+.legacy-root .eventSummaryLine span{color:#cbd5e1}
+.legacy-root .repeatBadge{display:inline-flex;min-width:38px;justify-content:center;padding:4px 9px;border-radius:999px;background:#eef2ff;color:#3730a3;font-weight:800;font-size:12px;white-space:nowrap}
+.legacy-root .hwAllComponents.open{display:block}
+.legacy-root .hwCompGroup{border:1px solid #e2e8ec;border-radius:9px;overflow:hidden;margin:0 0 10px;background:#fff}
+.legacy-root .hwCompGroupHead{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;background:linear-gradient(90deg,#f5f8fa,#fbfcfd);border-bottom:1px solid #e5eaed}
+.legacy-root .hwCompGroupHead b{font-size:12px}
+.legacy-root .hwCompGroupHead span{font-size:10px;color:#74838e}
+.legacy-root .hwCompList{display:block}
+.legacy-root .hwCompRow{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:9px 12px;border-top:1px solid #edf1f3}
+.legacy-root .hwCompRow:first-child{border-top:0}
+.legacy-root .hwCompRow b{display:block;font-size:11px}
+.legacy-root .hwCompRow small{display:block;margin-top:2px;font-size:10px;color:#6f7f8b}
+.legacy-root .hwCompRow em{font-style:normal;font-size:10px;font-weight:800;text-transform:uppercase}
+.legacy-root .hwCompRow em.ok{color:#19713a}
+.legacy-root .hwCompRow em.warn{color:#936600}
+.legacy-root .hwCompRow em.crit{color:#b42323}
+.legacy-root .hwCompRow em.na{color:#7b8992}
+.legacy-root .hwTempSection{border:1px solid #e4eaed;border-radius:8px;margin-bottom:14px;overflow:hidden;background:#fbfcfd}
+.legacy-root .hwTempTitle{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid #e5eaed}
+.legacy-root .hwTempTitle b{font-size:12px}
+.legacy-root .hwTempTitle span{font-size:10px;color:#70808d}
+.legacy-root .hwTempGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;padding:12px}
+.legacy-root .tempGauge{min-width:0}
+.legacy-root .tempGaugeHead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.legacy-root .tempGaugeHead b{font-size:11px}
+.legacy-root .tempGaugeHead strong{font-size:16px}
+.legacy-root .tempTrack{height:10px;border-radius:7px;position:relative;overflow:visible;background:#edf1f3}
+.legacy-root .tempGreen, .legacy-root .tempYellow, .legacy-root .tempRed{position:absolute;top:0;height:10px}
+.legacy-root .tempGreen{left:0;background:#35a85b;border-radius:7px 0 0 7px}
+.legacy-root .tempYellow{background:#e1a51b;border-radius:0 7px 7px 0}
+.legacy-root .tempRed{left:0;width:100%;background:#d83b3b;border-radius:7px}
+.legacy-root .tempTrack i{position:absolute;top:-4px;width:3px;height:18px;background:#17212b;border-radius:2px;transform:translateX(-1px);box-shadow:0 0 0 2px #fff}
+.legacy-root .tempScale{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:6px;font-size:9px;color:#7a8993}
+.legacy-root .tempScale span:nth-child(2){text-align:center}
+.legacy-root .tempScale span:last-child{text-align:right}
+.legacy-root .tempGauge.critical .tempGaugeHead strong{color:#b42323}
+@media (max-width:720px){.legacy-root .hwTempGrid{grid-template-columns:1fr}}
+.legacy-root .problemScroll{max-height:360px;overflow-y:auto;overflow-x:hidden;padding-right:4px;scrollbar-gutter:stable}
+.legacy-root .problemScroll .problemrow{min-height:44px}
+.legacy-root .problemsPanel{max-height:none}
+.legacy-root .problemScroll::-webkit-scrollbar{width:7px}
+.legacy-root .problemScroll::-webkit-scrollbar-thumb{background:#cbd5db;border-radius:8px}
+.legacy-root .problemScroll::-webkit-scrollbar-track{background:transparent}
+.legacy-root .criticalSplit{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0!important;overflow:hidden}
+.legacy-root .criticalPane{min-width:0;padding:16px 20px}
+.legacy-root .criticalPane+.criticalPane{border-left:1px solid #e5ebee}
+.legacy-root .criticalPane .problemrow{grid-template-columns:10px minmax(135px,.8fr) minmax(160px,1.2fr) 52px}
+.legacy-root .criticalPane .problemScroll{max-height:300px}
+.legacy-root .criticalPane .problemdetail{min-width:0}
+@media (max-width:1050px){.legacy-root .criticalSplit{grid-template-columns:1fr}
+.legacy-root .criticalPane+.criticalPane{border-left:0;border-top:1px solid #e5ebee}}
+.legacy-root .criticalSplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:0!important;overflow:visible;margin-bottom:16px}
+.legacy-root .criticalSplit>.criticalPane{min-width:0;padding:16px 20px!important;margin:0!important;overflow:hidden}
+.legacy-root .criticalSplit>.criticalPane+.criticalPane{border-left:1px solid #e0e7eb;border-top:1px solid #e0e7eb}
+.legacy-root .criticalPane .problemScroll{height:300px;max-height:300px;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable}
+.legacy-root .criticalPane .problemrow{grid-template-columns:10px minmax(135px,.8fr) minmax(160px,1.2fr) 52px}
+.legacy-root .criticalPane .eventCriticalRow{grid-template-columns:10px minmax(135px,.8fr) minmax(160px,1.2fr)}
+.legacy-root .criticalEventFooter{height:38px;border-top:1px solid #edf1f3;display:flex;align-items:flex-end;justify-content:flex-end;margin-top:8px}
+.legacy-root .criticalEventFooter .linkbtn{font-size:11px;padding:7px 0 1px}
+@media (max-width:1050px){.legacy-root .criticalSplit{grid-template-columns:1fr}
+.legacy-root .criticalSplit>.criticalPane+.criticalPane{border-left:1px solid #e0e7eb;border-top:1px solid #e0e7eb}}
+.legacy-root .alarmSplit{align-items:stretch}
+.legacy-root .alarmPanel{position:relative;border:1px solid #ead6d6!important;border-top:4px solid #d83b3b!important;background:linear-gradient(145deg,#fff 0%,#fffafa 100%);box-shadow:0 7px 20px rgba(174,35,35,.07);padding:18px 20px 14px!important;min-height:420px;display:flex;flex-direction:column}
+.legacy-root .alarmHero{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #f1dddd;padding-bottom:12px}
+.legacy-root .alarmEyebrow{font-size:9px;letter-spacing:1.1px;font-weight:900;color:#a82b2b}
+.legacy-root .alarmNumber{display:inline-block;font-size:40px;line-height:40px;font-weight:900;color:#c92f2f;margin:5px 10px 0 0}
+.legacy-root .alarmHero h2{display:inline;font-size:18px;color:#18232c}
+.legacy-root .alarmHero p{margin:4px 0 0;color:#7b5d5d;font-size:10px}
+.legacy-root .alarmPulse{width:13px;height:13px;border-radius:50%;background:#e23b3b;box-shadow:0 0 0 7px rgba(226,59,59,.10);margin:8px 8px 0 0}
+.legacy-root .alarmChips{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}
+.legacy-root .alarmChip{display:flex;align-items:center;gap:5px;justify-content:center;border-radius:7px;padding:7px 5px;font-size:9px;font-weight:800;background:#f1f4f5;color:#8b969d;border:1px solid #e6ebed;white-space:nowrap}
+.legacy-root .alarmChip b{font-size:14px}
+.legacy-root .alarmChip.hot{background:#fff0f0;color:#a92222;border-color:#f2caca}
+.legacy-root .alarmChip.virtual.hot{border-top:3px solid #e03b3b}
+.legacy-root .alarmChip.hardware.hot{border-top:3px solid #bd3030}
+.legacy-root .alarmChip.vmware.hot{border-top:3px solid #d65b32}
+.legacy-root .alarmChip.backup.hot{border-top:3px solid #9f2d52}
+.legacy-root .alarmTiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1;align-content:start}
+.legacy-root .alarmTile{position:relative;min-width:0;border:1px solid #efdede;border-left:4px solid #d83b3b;border-radius:8px;padding:9px 10px 20px;background:#fff;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.legacy-root .alarmTile:hover{transform:translateY(-1px);box-shadow:0 5px 12px rgba(132,25,25,.10)}
+.legacy-root .eventTile{cursor:default}
+.legacy-root .eventTile:hover{transform:none}
+.legacy-root .alarmTileTop{display:flex;justify-content:space-between;gap:6px;align-items:center}
+.legacy-root .alarmType{font-size:8px;font-weight:900;text-transform:uppercase;letter-spacing:.35px;color:#53636e}
+.legacy-root .alarmSeverity{font-size:8px;font-weight:900;color:#b42323;background:#ffeded;padding:3px 5px;border-radius:10px}
+.legacy-root .alarmHost{display:block;font-size:12px;margin:6px 0 3px;color:#17212b}
+.legacy-root .alarmDetail{font-size:9px;line-height:1.3;color:#6d7880;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.legacy-root .eventIdentity{font-size:9px;font-weight:800;color:#b42323;margin:1px 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.legacy-root .alarmGo{position:absolute;right:9px;bottom:6px;color:#277da1;font-size:9px;font-weight:800}
+.legacy-root .alarmEmpty{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:130px;border:1px dashed #dfe5e8;border-radius:8px;color:#65747e;background:#fbfcfd}
+.legacy-root .alarmEmpty b{font-size:13px}
+.legacy-root .alarmEmpty span{font-size:10px;margin-top:4px}
+.legacy-root .alarmFooter{border-top:1px solid #f0dede;margin-top:10px;padding-top:8px;display:flex;justify-content:flex-end}
+.legacy-root .alarmFooter .linkbtn{font-size:10px;font-weight:800}
+.legacy-root .eventAlarmPanel{background:linear-gradient(145deg,#fff 0%,#fff9f9 100%)}
+@media (max-width:1250px){.legacy-root .alarmChips{grid-template-columns:repeat(2,1fr)}
+.legacy-root .alarmTiles{grid-template-columns:1fr}
+.legacy-root .alarmPanel{min-height:470px}}
+@media (max-width:1050px){.legacy-root .alarmPanel{min-height:auto}
+.legacy-root .alarmTiles{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.legacy-root .alarmTiles{grid-template-columns:1fr}
+.legacy-root .alarmChips{grid-template-columns:1fr 1fr}}
+.legacy-root .compactCriticalSplit{gap:16px;align-items:stretch}
+.legacy-root .criticalOverview{padding:15px 18px 0!important;border:1px solid #dde5e9!important;border-top:3px solid #d83b3b!important;background:#fff!important;box-shadow:0 3px 10px rgba(26,42,52,.045);display:flex;flex-direction:column;height:380px;overflow:hidden}
+.legacy-root .criticalHeader{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:9px}
+.legacy-root .criticalHeader h2{font-size:16px;margin:0;color:#17212b}
+.legacy-root .criticalHeader h2 span{display:inline-flex;align-items:center;justify-content:center;min-width:25px;height:22px;padding:0 7px;margin-left:5px;border-radius:12px;background:#fdeaea;color:#bd2727;font-size:12px;font-weight:900;vertical-align:2px}
+.legacy-root .criticalHeader p{margin:3px 0 0;font-size:10px;color:#71808a}
+.legacy-root .criticalStatusDot{width:10px;height:10px;border-radius:50%;background:#df3737;box-shadow:0 0 0 5px rgba(223,55,55,.10);margin:5px 5px 0 0;flex:none}
+.legacy-root .distWrap{border-top:1px solid #edf1f3;border-bottom:1px solid #edf1f3;padding:10px 0 9px}
+.legacy-root .distBar{display:flex;width:100%;height:9px;border-radius:6px;overflow:hidden;background:#eef2f4}
+.legacy-root .distSeg{height:100%;display:block}
+.legacy-root .distSeg.virtual, .legacy-root .distLegend i.virtual{background:#2f80ed}
+.legacy-root .distSeg.hardware, .legacy-root .distLegend i.hardware{background:#f2994a}
+.legacy-root .distSeg.vmware, .legacy-root .distLegend i.vmware{background:#8e5bd9}
+.legacy-root .distSeg.backup, .legacy-root .distLegend i.backup{background:#27ae60}
+.legacy-root .distEmpty{width:100%;background:#e7ecef}
+.legacy-root .distLegendRow{display:flex;gap:13px;align-items:center;flex-wrap:wrap;margin-top:7px}
+.legacy-root .distLegend{display:inline-flex;align-items:center;gap:4px;font-size:9px;color:#586872;white-space:nowrap}
+.legacy-root .distLegend b{font-size:10px;color:#1f2c34}
+.legacy-root .distLegend i{width:7px;height:7px;border-radius:2px;display:inline-block}
+.legacy-root .distLegend.zero{opacity:.42}
+.legacy-root .distLegend.zero i{background:#aeb8be}
+.legacy-root .criticalRows{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable;padding-right:5px}
+.legacy-root .criticalRows::-webkit-scrollbar{width:7px}
+.legacy-root .criticalRows::-webkit-scrollbar-track{background:transparent}
+.legacy-root .criticalRows::-webkit-scrollbar-thumb{background:#c7d0d5;border-radius:8px}
+.legacy-root .criticalRow{display:grid;grid-template-columns:9px minmax(0,1fr) auto;gap:9px;align-items:center;padding:10px 2px;border-bottom:1px solid #edf1f3;min-height:49px}
+.legacy-root .eventCriticalRow{grid-template-columns:9px minmax(0,1fr)}
+.legacy-root .criticalDot{width:7px;height:7px;border-radius:50%;background:#d93636;align-self:start;margin-top:5px}
+.legacy-root .criticalMain{min-width:0}
+.legacy-root .criticalRowTop{display:flex;align-items:center;gap:8px;min-width:0}
+.legacy-root .criticalRowTop b{font-size:11px;color:#17212b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.legacy-root .criticalCategory{font-size:8px;font-weight:800;color:#7a8891;text-transform:uppercase;letter-spacing:.25px;white-space:nowrap}
+.legacy-root .criticalDetail{font-size:9px;color:#687780;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.legacy-root .eventIdLine{font-size:9px;font-weight:800;color:#b42323;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.legacy-root .rowDetail{border:0;background:transparent;color:#277da1;font-size:9px;font-weight:800;cursor:pointer;padding:5px}
+.legacy-root .criticalListEmpty{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#667680}
+.legacy-root .criticalListEmpty b{font-size:12px}
+.legacy-root .criticalListEmpty span{font-size:9px;margin-top:3px}
+.legacy-root .criticalFooter{height:38px;flex:none;border-top:1px solid #e9eef0;display:flex;align-items:center;justify-content:flex-end;background:#fff}
+.legacy-root .criticalFooter .linkbtn{font-size:10px;font-weight:800}
+@media (max-width:1050px){.legacy-root .criticalOverview{height:360px}}
+.legacy-root .distWrap{
+  display:inline-flex;
+  flex-direction:column;
+  width:max-content;
+  max-width:100%;
+  align-self:flex-start;
+}
+.legacy-root .distBar{width:100%}
+.legacy-root .distLegendRow{
+  flex-wrap:nowrap;
+  width:max-content;
+  max-width:100%;
+}
+.legacy-root .inventoryHomeCard{padding-bottom:11px}
+.legacy-root .inventoryCardMain{display:flex;align-items:baseline;gap:8px}
+.legacy-root .inventoryCardMain strong{margin-bottom:0}
+.legacy-root .inventoryCardMain small{font-size:9px}
+.legacy-root .inventoryStateMini{display:flex;align-items:center;gap:9px;margin-top:7px;padding-top:6px;border-top:1px solid #edf1f3;white-space:nowrap}
+.legacy-root .inventoryStateMini span{display:inline-flex;align-items:center;gap:3px;font-size:8px;color:#667781}
+.legacy-root .inventoryStateMini b{font-size:9px;color:#25333c}
+.legacy-root .inventoryStateMini i, .legacy-root .inventoryStatusHelp i{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
+.legacy-root .inventoryStateMini .monitored i, .legacy-root .inventoryStatusHelp i.monitored{background:#27ae60}
+.legacy-root .inventoryStateMini .notmonitored i, .legacy-root .inventoryStatusHelp i.notmonitored{background:#2f80ed}
+.legacy-root .inventoryStateMini .passive i, .legacy-root .inventoryStatusHelp i.passive{background:#9aa6ad}
+.legacy-root .inventoryStatusHelp{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin:-5px 2px 12px;padding:7px 10px;border:1px solid #e2e8eb;border-radius:7px;background:#f8fafb;color:#667680;font-size:9px}
+.legacy-root .inventoryStatusHelp>b{color:#35454f}
+.legacy-root .inventoryStatusHelp span{display:inline-flex;align-items:center;gap:4px}
+.legacy-root .inventoryStatusHelp strong{color:#3c4b54;font-size:9px}
+.legacy-root .criticalRowTop b{font-size:12px}
+.legacy-root .criticalCategory{font-size:9px}
+.legacy-root .criticalDetail{font-size:10px}
+.legacy-root .eventIdLine{font-size:10px}
+.legacy-root .rowDetail{font-size:10px}
+.legacy-root .distLegend{font-size:9.5px}
+.legacy-root .distLegend b{font-size:10.5px}
+@media (max-width:1250px){.legacy-root .inventoryStateMini{gap:6px}
+.legacy-root .inventoryStateMini span{font-size:7px}
+.legacy-root .inventoryStatusHelp{gap:9px}}
+.legacy-root{
+  --font-ui: "Segoe UI", "Segoe UI Variable Text", Arial, sans-serif;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+}
+.legacy-root, .legacy-root, .legacy-root button, .legacy-root input, .legacy-root select, .legacy-root textarea{
+  font-family: var(--font-ui) !important;
+}
+.legacy-root{
+  font-weight: var(--weight-regular);
+  line-height: 1.42;
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+.legacy-root p, .legacy-root td, .legacy-root th, .legacy-root label, .legacy-root input, .legacy-root select, .legacy-root textarea, .legacy-root button, .legacy-root a, .legacy-root span, .legacy-root div{
+  font-family: var(--font-ui);
+}
+.legacy-root p, .legacy-root td, .legacy-root label, .legacy-root input, .legacy-root select, .legacy-root textarea{
+  font-weight: var(--weight-regular);
+  line-height: 1.42;
+}
+.legacy-root h1, .legacy-root h2, .legacy-root h3, .legacy-root h4, .legacy-root h5, .legacy-root h6{
+  font-family: var(--font-ui) !important;
+  font-weight: var(--weight-semibold) !important;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+}
+.legacy-root .nav a, .legacy-root .nav-link, .legacy-root .tab, .legacy-root .tabs button, .legacy-root .page-title, .legacy-root .section-title, .legacy-root .card-title, .legacy-root .panel-title, .legacy-root .module-title{
+  font-weight: var(--weight-semibold) !important;
+  letter-spacing: 0;
+}
+.legacy-root .kpi-value, .legacy-root .metric-value, .legacy-root .big-number, .legacy-root .stat-value, .legacy-root .count, .legacy-root .count-badge, .legacy-root .critical-count{
+  font-weight: var(--weight-semibold) !important;
+  letter-spacing: -0.01em;
+}
+.legacy-root .device-name, .legacy-root .server-name, .legacy-root .host-name, .legacy-root .problem-name, .legacy-root .event-device, .legacy-root .inventory-name, .legacy-root .hw-name{
+  font-weight: var(--weight-semibold) !important;
+  line-height: 1.35;
+}
+.legacy-root .eyebrow, .legacy-root .kicker, .legacy-root .category, .legacy-root .category-label, .legacy-root .source-label, .legacy-root .meta, .legacy-root .muted, .legacy-root .subtitle, .legacy-root .subtext, .legacy-root .small, .legacy-root small, .legacy-root .legend, .legacy-root .legend-item, .legacy-root .problem-type, .legacy-root .event-type{
+  line-height: 1.38;
+  letter-spacing: 0.01em;
+}
+.legacy-root .eyebrow, .legacy-root .kicker, .legacy-root .category, .legacy-root .category-label, .legacy-root .source-label, .legacy-root .problem-type, .legacy-root .event-type{
+  font-weight: var(--weight-semibold) !important;
+  letter-spacing: 0.025em;
+}
+.legacy-root a, .legacy-root .link, .legacy-root .detail-link, .legacy-root .action-link, .legacy-root .footer-link{
+  font-weight: var(--weight-semibold);
+}
+.legacy-root th, .legacy-root .table-header{
+  font-weight: var(--weight-semibold) !important;
+  line-height: 1.35;
+}
+.legacy-root .badge, .legacy-root .pill, .legacy-root .status, .legacy-root .status-badge{
+  font-weight: var(--weight-semibold) !important;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+}
+.legacy-root strong, .legacy-root b{
+  font-weight: var(--weight-semibold);
+}
+.legacy-root .inventoryStateMini.twoState{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: nowrap;
+}
+.legacy-root .inventoryStatusCard .inventoryCardMain{
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.legacy-root .inventoryStatusCard .inventoryStateMini{
+  margin-top: 8px;
+}
+.legacy-root .inventoryStatusCard .inventoryStateMini span, .legacy-root .inventoryHomeCard .inventoryStateMini.twoState span{
+  white-space: nowrap;
+}
+.legacy-root .inventoryFiveCards{
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.legacy-root .unidentifiedCard{
+  border-top-color: #94a3b8;
+}
+.legacy-root .unidentifiedCard .inventoryCardMain small{
+  line-height: 1.3;
+}
+.legacy-root .unidentifiedState{
+  display: flex;
+  align-items: center;
+  margin-top: 8px;
+}
+.legacy-root .unidentifiedHint{
+  margin: 7px 0 0;
+  font-size: 11px;
+  line-height: 1.35;
+  color: #64748b;
+  font-weight: 400;
+}
+@media  (max-width: 1200px) {.legacy-root .inventoryFiveCards{
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }}
+@media  (max-width: 760px) {.legacy-root .inventoryFiveCards{
+    grid-template-columns: 1fr;
+  }}
+.legacy-root .vmHostTabs{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+.legacy-root .vmHostTabs button{border:1px solid #dbe3e7;background:#fff;border-radius:8px;padding:9px 14px;font-weight:600;color:#40515c;cursor:pointer;text-align:left}
+.legacy-root .vmHostTabs button.active{border-color:#8e5bd9;box-shadow:0 0 0 2px rgba(142,91,217,.10);color:#51318a}
+.legacy-root .vmHostTabs small{display:block;font-size:9px;font-weight:400;margin-top:2px;color:#7a8992}
+.legacy-root .vmHostHead{display:flex;align-items:center;justify-content:space-between}
+.legacy-root .vmHostHead h2{margin-bottom:3px}
+.legacy-root .vmHostHead p{margin:0;color:#71808a;font-size:10px}
+.legacy-root .vmGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.legacy-root .vmCount{font-size:38px;font-weight:600;line-height:1;margin:18px 0 10px}
+.legacy-root .vmCount small{display:block;font-size:10px;font-weight:400;color:#71808a;margin-top:5px}
+.legacy-root .vmPower{display:flex;gap:16px;font-size:11px;font-weight:600;flex-wrap:wrap}
+.legacy-root .vmDs{padding:9px 0;border-bottom:1px solid #edf1f3}
+.legacy-root .vmDs:last-child{border-bottom:0}
+.legacy-root .vmDs>div:first-child{display:flex;justify-content:space-between;gap:12px;font-size:10px}
+.legacy-root .vmDs>div:first-child span{color:#71808a}
+.legacy-root .vmDsBar{height:7px!important;background:#edf1f3;border-radius:5px;overflow:hidden;margin:7px 0 4px}
+.legacy-root .vmDsBar i{display:block;height:100%;background:#8e5bd9}
+.legacy-root .vmDs small{font-size:9px;color:#71808a}
+@media (max-width:900px){.legacy-root .vmGrid{grid-template-columns:1fr}}
+.legacy-root{font-family:Arial, sans-serif; font-size:13px; color:#1c3345; width:100%; min-width:0;}
+.legacy-root .container,.legacy-root .main{max-width:none;width:100%;}
+.legacy-section-nav{display:flex;gap:0;flex-wrap:wrap;background:#17232e;border-radius:8px;margin-bottom:16px;padding:0 8px;}
+.legacy-section-nav button{border:0;background:transparent;color:#c5d4e0;padding:14px 15px;cursor:pointer;font-size:12px;font-weight:600;border-bottom:3px solid transparent;}
+.legacy-section-nav button.active{color:white;border-color:#36a3da;background:#233544;}
+.legacy-root .title{margin-top:4px;}
+
+/* Compact uptime rings in the existing KPI row */
+.legacyFiveCards{grid-template-columns:repeat(5,minmax(0,1fr))}
+.legacyUptimeCard{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:9px 12px;min-width:0}
+.legacyUptimeCard>span{align-self:flex-start}
+.legacyUptimeRing{height:83px;width:83px;border-radius:50%;background:conic-gradient(var(--legacy-uptime-color) 0 76%,#e1e9ef 76% 100%);display:grid;place-items:center;margin:5px auto 0}
+.legacyUptimeRing>div{height:65px;width:65px;border-radius:50%;background:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.legacyUptimeRing strong{font-size:14px!important;white-space:nowrap;margin:0!important;line-height:1.2}
+.legacyUptimeRing small{font-size:9px;margin:2px 0 0}
+@media(max-width:1200px){.legacyFiveCards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:750px){.legacyFiveCards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* V9: Windows/VMware dense desktop monitoring layout */
+@media(min-width:1100px){
+ .legacy-root .cards.legacyFiveCards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:12px}
+ .legacy-root .cards.fourCards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+ .legacy-root .cards.legacyFiveCards .card,.legacy-root .cards.fourCards .card{min-width:0;min-height:110px;padding:11px 14px}
+ .legacy-root .cards.legacyFiveCards .card strong,.legacy-root .cards.fourCards .card strong{font-size:24px;margin:5px 0}
+ .legacy-root .legacyUptimeCard{min-height:110px!important;display:grid;grid-template-columns:1fr 86px;grid-template-rows:auto 1fr;align-items:center;gap:0 4px;padding:9px 12px!important}
+ .legacy-root .legacyUptimeCard>span{grid-column:1;grid-row:1;align-self:start}
+ .legacy-root .legacyUptimeRing{grid-column:2;grid-row:1 / 3;margin:0;width:80px;height:80px}
+ .legacy-root .legacyUptimeRing>div{width:63px;height:63px}
+ .legacy-root .legacyUptimeRing strong{font-size:13px!important}
+ .legacy-root .legacyUptimeRing small{font-size:8px}
+ .legacy-root .title{margin-bottom:12px;min-height:36px}
+ .legacy-root .title h1{font-size:22px}
+ .legacy-root .vmHostTabs{margin-bottom:9px}
+ .legacy-root .vmHostHead{padding:12px 16px;margin-bottom:10px}
+ .legacy-root .vmGrid{gap:10px;margin-bottom:10px}
+ .legacy-root .vmGrid>.panel{padding:13px 16px;margin-bottom:0}
+ .legacy-root .vmCount{font-size:30px;margin:8px 0}
+ .legacy-root .vmDs{padding:6px 0}
+ .legacy-root .dataPanel .tablewrap{padding-bottom:2px}
+ .legacy-root .windowsTable td{padding-top:9px;padding-bottom:9px}
+}
+
+/* V10: five Windows KPI cards must override the shared fourCards grid.
+   Both classes are emitted on the same element. */
+@media (min-width:1100px){
+ .legacy-root .cards.fourCards.legacyFiveCards{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+ .legacy-root .cards.fourCards.legacyFiveCards>.card{min-width:0}
+ .legacy-root .cards.fourCards:not(.legacyFiveCards){grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (min-width:750px) and (max-width:1099px){
+ .legacy-root .cards.fourCards.legacyFiveCards{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .legacy-root .cards.fourCards.legacyFiveCards>.card{min-width:0;padding:10px}
+}
+@media (max-width:749px){
+ .legacy-root .cards.fourCards.legacyFiveCards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+
+/* V11 — compact Windows KPIs and six-column VMware summary. */
+@media (min-width: 1100px) {
+ .legacy-root .cards.fourCards.legacyFiveCards{grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-bottom:10px}
+ .legacy-root .cards.fourCards.legacyFiveCards>.card{height:86px;min-height:86px;padding:9px 12px}
+ .legacy-root .cards.fourCards.legacyFiveCards>.card strong{font-size:23px;margin:3px 0}
+ .legacy-root .cards.fourCards.legacyFiveCards .legacyUptimeCard{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;position:relative;padding-left:12px!important}
+ .legacy-root .cards.fourCards.legacyFiveCards .legacyUptimeRing{position:absolute;left:12px;top:24px;width:54px;height:54px;margin:0}
+ .legacy-root .cards.fourCards.legacyFiveCards .legacyUptimeRing>div{width:42px;height:42px}
+ .legacy-root .cards.fourCards.legacyFiveCards .legacyUptimeRing strong{font-size:10px!important;margin:0}
+ .legacy-root .cards.fourCards.legacyFiveCards .legacyUptimeRing small{font-size:7px}
+}
+.legacy-root .cards.vmSixCards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(270px,1.7fr);gap:9px;margin-bottom:10px;align-items:stretch}
+.legacy-root .cards.vmSixCards>.card{min-width:0;height:118px;min-height:118px;margin:0;padding:11px 12px;overflow:hidden}
+.legacy-root .cards.vmSixCards>.card strong{font-size:23px;margin:7px 0 3px}
+.legacy-root .cards.vmSixCards>.legacyUptimeCard{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;position:relative}
+.legacy-root .cards.vmSixCards .legacyUptimeRing{width:65px;height:65px;margin:6px 0 0}
+.legacy-root .cards.vmSixCards .legacyUptimeRing>div{width:51px;height:51px}
+.legacy-root .cards.vmSixCards .legacyUptimeRing strong{font-size:11px!important;margin:0}
+.legacy-root .cards.vmSixCards .legacyUptimeRing small{font-size:7px}
+.legacy-root .vmSummaryCard small{display:block;white-space:normal;font-size:10px;line-height:1.35}
+.legacy-root .vmDatastoreCard{border-top-color:#8e5bd9;overflow:auto!important}
+.legacy-root .vmDatastoreBody{max-height:88px;overflow-y:auto;margin-top:3px}
+.legacy-root .vmDatastoreCard .vmDs{padding:3px 0}
+.legacy-root .vmDatastoreCard .vmDs>div:first-child{font-size:9px}
+.legacy-root .vmDatastoreCard .vmDsBar{height:5px!important;margin:3px 0}
+.legacy-root .vmDatastoreCard .vmDs small{font-size:8px}
+@media(max-width:1300px){.legacy-root .cards.vmSixCards{grid-template-columns:repeat(3,minmax(0,1fr))}.legacy-root .cards.vmSixCards>.vmDatastoreCard{grid-column:span 2}}
+@media(max-width:720px){.legacy-root .cards.vmSixCards{grid-template-columns:repeat(2,minmax(0,1fr))}.legacy-root .cards.vmSixCards>.vmDatastoreCard{grid-column:span 2}}
+
+/* V12: Restore V10 Windows KPI height; give the uptime gauge more width. */
+@media (min-width:1100px){
+ .legacy-root .cards.fourCards.legacyFiveCards{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.35fr);gap:10px;margin-bottom:12px}
+ .legacy-root .cards.fourCards.legacyFiveCards>.card{height:110px;min-height:110px;padding:11px 14px}
+ .legacy-root .cards.fourCards.legacyFiveCards>.card strong{font-size:24px;margin:5px 0}
+ .legacy-root .cards.fourCards.legacyFiveCards>.legacyUptimeCard{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;position:relative;padding:11px 14px!important}
+ .legacy-root .cards.fourCards.legacyFiveCards .legacyUptimeRing{position:absolute;left:14px;top:27px;width:75px;height:75px;margin:0}
+ .legacy-root .cards.fourCards.legacyFiveCards .legacyUptimeRing>div{width:59px;height:59px}
+ .legacy-root .cards.fourCards.legacyFiveCards .legacyUptimeRing strong{font-size:12px!important;margin:0}
+ .legacy-root .cards.fourCards.legacyFiveCards .legacyUptimeRing small{font-size:8px}
+}
+/* VMware: six cards on one line; datastores gets extra width, no internal scroll. */
+@media (min-width:1301px){
+ .legacy-root .cards.vmSixCards{grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.85fr)}
+}
+.legacy-root .cards.vmSixCards>.card{height:auto;min-height:132px;overflow:visible}
+.legacy-root .vmDatastoreCard{overflow:visible!important}
+.legacy-root .vmDatastoreBody{max-height:none;overflow:visible;margin-top:4px}
+.legacy-root .vmDatastoreCard .vmDs{padding:4px 0}
+.legacy-root .vmDatastoreCard .vmDs>div:first-child{flex-wrap:wrap;row-gap:2px}
+
+/* V13: fixed-width, left-aligned Windows KPIs; larger uptime gauges. */
+@media (min-width:1100px){
+ .legacy-root .cards.fourCards.legacyFiveCards{grid-template-columns:repeat(4,minmax(0,220px)) minmax(245px,270px);justify-content:start;gap:10px}
+ .legacy-root .cards.fourCards.legacyFiveCards .legacyUptimeRing{left:14px;top:24px;width:84px;height:84px}
+ .legacy-root .cards.fourCards.legacyFiveCards .legacyUptimeRing>div{width:66px;height:66px}
+ .legacy-root .cards.fourCards.legacyFiveCards .legacyUptimeRing strong{font-size:13px!important}
+ .legacy-root .cards.fourCards.legacyFiveCards .legacyUptimeRing small{font-size:9px}
+}
+/* VMware: enlarge only the ring inside the existing six-card row. */
+.legacy-root .cards.vmSixCards .legacyUptimeRing{width:90px;height:90px;margin:6px 0 0}
+.legacy-root .cards.vmSixCards .legacyUptimeRing>div{width:72px;height:72px}
+.legacy-root .cards.vmSixCards .legacyUptimeRing strong{font-size:13px!important}
+.legacy-root .cards.vmSixCards .legacyUptimeRing small{font-size:9px}
+
+/* V14: Windows KPI cards slightly wider and equal height to VMware summary. */
+@media (min-width:1100px){
+ .legacy-root .cards.fourCards.legacyFiveCards{
+   grid-template-columns:repeat(4, minmax(0, 245px)) minmax(0, 275px);
+   justify-content:start;
+   gap:10px;
+ }
+ .legacy-root .cards.fourCards.legacyFiveCards>.card{
+   height:132px;
+   min-height:132px;
+ }
+ .legacy-root .cards.fourCards.legacyFiveCards .legacyUptimeRing{
+   top:31px;
+ }
+}
+
+/* V15: Windows uses the exact VMware six-track desktop grid, with track six reserved. */
+@media (min-width:1301px){
+  .legacy-root .cards.fourCards.legacyFiveCards{
+    grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.85fr);
+    justify-content:stretch;
+    gap:9px;
+  }
+  .legacy-root .cards.fourCards.legacyFiveCards>.card{
+    height:132px;
+    min-height:132px;
+  }
+}
+@media (min-width:1100px) and (max-width:1300px){
+  .legacy-root .cards.fourCards.legacyFiveCards{
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    gap:9px;
+  }
+}
+
+/* V20 Events analytics */
+.legacy-root #eventAnalytics{margin:12px 0 14px}
+.legacy-root .eventAnalyticsHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;gap:12px}
+.legacy-root .eventAnalyticsHead h2{font-size:17px;font-weight:700;margin:0}
+.legacy-root .eventPeriodTabs{display:flex;gap:3px;background:#edf2f6;border-radius:8px;padding:3px}
+.legacy-root .eventPeriodTabs button{border:0;background:transparent;color:#526b83;padding:6px 11px;border-radius:6px;cursor:pointer;font-size:12px}
+.legacy-root .eventPeriodTabs button.active{background:#17374d;color:white}
+.legacy-root .eventAnalyticsGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.legacy-root .eventAnalyticsCard{height:215px;box-sizing:border-box;border:1px solid #dce5ed;border-radius:9px;background:#fff;padding:13px 15px;overflow:hidden}
+.legacy-root .eventAnalyticsCard h3{font-size:13px;margin:0 0 13px;color:#143047;font-weight:700}
+.legacy-root .eventAnalyticsCard h3 small{font-size:10px;color:#8195a8;font-weight:400;margin-left:5px}
+.legacy-root .eventChartBars{display:flex;flex-direction:column;gap:12px}
+.legacy-root .eventChartBar{display:grid;grid-template-columns:minmax(85px,125px) 1fr 50px;gap:9px;align-items:center;font-size:11px}
+.legacy-root .eventChartBar span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#425a70}
+.legacy-root .eventChartBar b{text-align:right;color:#18364d}
+.legacy-root .eventChartTrack{height:13px;background:#edf2f6;border-radius:8px;overflow:hidden}
+.legacy-root .eventChartTrack i{display:block;height:100%;border-radius:8px}
+.legacy-root .eventChartCategory{display:flex;justify-content:center;align-items:center;gap:35px;height:155px}
+.legacy-root .eventChartDonut{width:135px;height:135px;flex:none;border-radius:50%;display:grid;place-items:center}
+.legacy-root .eventChartDonut>div{width:94px;height:94px;background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.legacy-root .eventChartDonut b{font-size:20px;color:#12334a}
+.legacy-root .eventChartDonut small{font-size:10px;color:#7990a3}
+.legacy-root .eventChartLegend{min-width:135px;display:flex;flex-direction:column;gap:9px}
+.legacy-root .eventChartLegendItem{display:flex;align-items:center;gap:7px;font-size:11px}
+.legacy-root .eventChartLegendItem i{width:10px;height:10px;border-radius:3px;flex:none}
+.legacy-root .eventChartLegendItem span{flex:1;color:#456075}
+.legacy-root .eventChartLegendItem b{color:#19354b}
+.legacy-root .eventChartEmpty{color:#9aabba;font-size:12px;margin:auto}
+@media(max-width:850px){.legacy-root .eventAnalyticsGrid{grid-template-columns:1fr}.legacy-root .eventAnalyticsCard{height:auto;min-height:215px}}
+
+/* V21: uniform type scale by semantic role, all monitoring summary cards */
+.legacy-root .cards>.card>span{font-size:11px!important;font-weight:700!important;line-height:1.3}
+.legacy-root .cards>.card>strong{font-size:24px!important;font-weight:700!important;line-height:1.2}
+.legacy-root .cards>.card>small{font-size:11px!important;font-weight:400!important;line-height:1.35}
+.legacy-root .legacyUptimeRing strong{font-size:12px!important;font-weight:700!important}
+.legacy-root .legacyUptimeRing small{font-size:9px!important;font-weight:400!important}
+
+/* V22: category columns are vertical; device bars remain horizontal */
+.legacy-root .eventVerticalBars{height:157px;display:flex;align-items:stretch;justify-content:space-around;gap:16px;padding:1px 8px 0}
+.legacy-root .eventVerticalItem{flex:1;max-width:130px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;color:#425a70}
+.legacy-root .eventVerticalItem>b{height:16px;font-size:11px;color:#18364d;font-weight:700}
+.legacy-root .eventVerticalTrack{width:100%;height:109px;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid #dce5ed}
+.legacy-root .eventVerticalTrack i{display:block;width:min(68px,70%);min-height:3px;border-radius:5px 5px 0 0}
+.legacy-root .eventVerticalItem>span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;font-weight:600}
+/* V22: common summary-card typography, consistently across legacy pages */
+.legacy-root .cards>.card>span,.legacy-root .cards>.card .inventoryCardMain>small{font-size:11px!important;font-weight:700!important;letter-spacing:0!important;line-height:1.3}
+.legacy-root .cards>.card>strong,.legacy-root .cards>.card .inventoryCardMain>strong{font-size:24px!important;font-weight:700!important;line-height:1.2;margin:5px 0!important}
+.legacy-root .cards>.card>small{font-size:11px!important;font-weight:400!important;line-height:1.35}
+.legacy-root .cards>.card .legacyUptimeRing strong{font-size:12px!important;font-weight:700!important}
+.legacy-root .cards>.card .legacyUptimeRing small{font-size:9px!important;font-weight:400!important}
+@media(max-width:550px){.legacy-root .eventVerticalBars{gap:5px;padding:0}.legacy-root .eventVerticalTrack i{width:75%}}
+
+/* V23 — shared summary typography only. No layout, dimensions or chart overrides. */
+.legacy-root { --siztek-summary-label:11px; --siztek-summary-number:24px; --siztek-summary-detail:11px; }
+.legacy-root .cards > .card > span {font-size:var(--siztek-summary-label)!important;font-weight:700!important;line-height:1.3!important;letter-spacing:0!important;}
+.legacy-root .cards > .card > strong,
+.legacy-root .cards > .card > .inventoryCardMain > strong {font-size:var(--siztek-summary-number)!important;font-weight:700!important;line-height:1.2!important;}
+.legacy-root .cards > .card > small,
+.legacy-root .cards > .card > .inventoryCardMain > small {font-size:var(--siztek-summary-detail)!important;font-weight:400!important;line-height:1.35!important;}
+/* Intentionally exclude .vmDs, status badges, event charts and uptime ring internals. */
+
+/* Backup-only latest-state dashboard. Scoped to avoid affecting other monitoring tabs. */
+.legacy-root .backupSummaryGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px;align-items:stretch}
+.legacy-root .backupSummaryPanel{background:#fff;border:1px solid #dce3e8;border-top:3px solid #8599a7;border-radius:9px;padding:16px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.legacy-root .backupSummaryPanel h3{margin:0;font-size:14px;color:#233e51}
+.legacy-root .backupSummaryPanel small{display:block;font-size:11px;color:#64748b}
+.legacy-root .backupPrimary strong{font-size:29px;color:#178457;display:block;line-height:1.1}
+.legacy-root .backupHealthBar{display:flex;height:11px;border-radius:10px;background:#e9eef1;overflow:hidden;gap:1px}
+.legacy-root .backupHealthBar .ok{background:#21a16c}.legacy-root .backupHealthBar .warn{background:#e9a523}.legacy-root .backupHealthBar .crit{background:#df4b4b}.legacy-root .backupHealthBar .unknown{background:#9aa7b2}
+.legacy-root .backupStatusCounts{display:flex;gap:7px;justify-content:space-between;flex-wrap:wrap;margin-top:auto}
+.legacy-root .backupStatusCount{display:flex;align-items:center;gap:4px;padding:3px 5px;border:0;background:transparent;font-size:11px;cursor:pointer}.legacy-root .backupStatusCount.ok b{color:#16845a}.legacy-root .backupStatusCount.warn b{color:#a96d00}.legacy-root .backupStatusCount.crit b{color:#c12e2e}.legacy-root .backupStatusCount.unknown b{color:#687b8a}
+.legacy-root .backupCoverageNumbers{display:grid;grid-template-columns:1fr 1fr;gap:12px}.legacy-root .backupCoverageNumbers strong{font-size:30px;display:block;line-height:1.2;color:#142d40}.legacy-root .backupSummaryPanel p{font-size:11px;color:#64748b;margin:auto 0 0}
+.legacy-root .backupVolumeMain strong{font-size:26px;color:#142d40;display:block;line-height:1.2}.legacy-root .backupVolumeGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid #e4eaf0;padding-top:10px;margin-top:auto}.legacy-root .backupVolumeGrid b{font-size:14px;display:block;color:#233e51}
+.legacy-root .backupFilters{display:flex;gap:6px;flex-wrap:wrap}.legacy-root .backupExpand{border:0;background:#e8eff5;border-radius:5px;color:#204a65;cursor:pointer;margin-right:8px;width:25px;height:25px;font-size:16px}.legacy-root .backupJobRow>td{vertical-align:middle}.legacy-root .backupJobRow small{display:block;color:#64748b;margin-left:33px;font-size:10px}.legacy-root .backupChildRow>td{padding:0!important;background:#f5f8fa}.legacy-root .backupChildWrap{padding:10px 12px 12px 32px;border-left:3px solid #8bb7d5}.legacy-root .backupTaskTable{width:100%;font-size:11px}.legacy-root .backupTaskTable th{white-space:nowrap}.legacy-root .backupNoTasks{margin:8px;color:#64748b}
+@media(max-width:1100px){.legacy-root .backupSummaryGrid{grid-template-columns:1fr 1fr}.legacy-root .backupSummaryPanel:last-child{grid-column:1/-1}}
+@media(max-width:650px){.legacy-root .backupSummaryGrid{grid-template-columns:1fr}.legacy-root .backupSummaryPanel:last-child{grid-column:auto}}
+
+
+/* Event PDF report actions */
+.eventReportTools{margin-left:auto;margin-right:12px;display:flex;align-items:center}
+.eventReportBtn{border:1px solid #193752;background:#17283e;color:white;border-radius:6px;padding:8px 12px;font-size:12px;font-weight:650;cursor:pointer;white-space:nowrap}
+.eventReportBtn:hover{background:#284b70}
+.szReportBackdrop{position:fixed;inset:0;z-index:10000;background:rgba(12,29,48,.52);display:flex;align-items:center;justify-content:center;padding:15px}
+.szReportPanel{max-width:520px;width:100%;background:#fff;color:#17283e;box-shadow:0 15px 55px #0f223855;border-radius:10px;padding:22px;font-family:Segoe UI,Arial,sans-serif;font-size:13px}
+.szReportHeading{display:flex;justify-content:space-between;align-items:center;gap:12px}.szReportHeading h3{margin:0;font-size:19px}
+.szReportHeading button{border:0;background:transparent;font-size:25px;cursor:pointer;color:#64748b}
+.szReportNote{color:#64748b;line-height:1.55}.szReportActions{display:flex;margin-top:13px}.szReportPrimary{background:#17283e;border:0;color:white;border-radius:6px;padding:10px 16px;font-weight:600;cursor:pointer}.szReportPrimary:disabled{opacity:.45;cursor:wait}
+.szReportDivider{border-top:1px solid #e5ebf0;margin:18px 0 15px}.szReportLabel{display:block;font-weight:600;margin:0 0 7px}.szReportPanel input{padding:10px 11px;border:1px solid #c8d5e3;border-radius:6px;width:100%;box-sizing:border-box;font:inherit}
+#szReportStatus{margin-top:13px;line-height:1.45;color:#234e72}
+@media(max-width:820px){.eventAnalyticsHead{flex-wrap:wrap}.eventReportTools{order:2;margin:8px 0}.eventPeriodTabs{order:3}}

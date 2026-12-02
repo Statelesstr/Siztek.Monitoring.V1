@@ -1,0 +1,70 @@
+<Window x:Class="Collector.Configurator.MaintenanceWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Siztek Collector - Maintenance" Height="570" Width="790" MinWidth="660" MinHeight="480"
+        WindowStartupLocation="CenterScreen" Background="#F5F7FA">
+    <Grid Margin="22">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <StackPanel Margin="0,0,0,18"><TextBlock Text="Siztek Infrastructure Collector" FontSize="23" FontWeight="SemiBold"/>
+            <TextBlock Text="Configuration &amp; Maintenance" Foreground="#667085" FontSize="13"/></StackPanel>
+        <Border Grid.Row="1" Background="White" Padding="15" CornerRadius="9" Margin="0,0,0,16">
+            <DockPanel><TextBlock x:Name="ServiceStatus" Text="Service: Checking..." VerticalAlignment="Center" FontWeight="SemiBold"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" DockPanel.Dock="Right">
+                    <Button x:Name="StartButton" Content="Start" Width="76" Margin="5,0" Click="Start_Click"/>
+                    <Button x:Name="StopButton" Content="Stop" Width="76" Margin="5,0" Click="Stop_Click"/>
+                    <Button x:Name="RestartButton" Content="Restart" Width="76" Margin="5,0" Click="Restart_Click"/>
+                </StackPanel></DockPanel></Border>
+        <TabControl Grid.Row="2" Background="White" Padding="10">
+            <TabItem Header="Manage Credentials">
+                <StackPanel Margin="14">
+                    <TextBlock Text="Configured credentials (add or change)" Margin="0,0,0,8"/>
+                    <ComboBox x:Name="CredentialList" Height="32" SelectionChanged="CredentialList_SelectionChanged" DisplayMemberPath="Key"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                        <Button Content="Add Credential..." Width="145" Height="32" Margin="0,0,10,0" Click="AddCredential_Click"/>
+                        <Button Content="Change Selected" Width="145" Height="32" Click="FocusChangeCredential_Click"/>
+                    </StackPanel>
+                    <TextBlock Text="Username" Margin="0,15,0,5"/><TextBox x:Name="UserNameBox" Height="30"/>
+                    <TextBlock Text="New password (leave blank to keep current)" Margin="0,15,0,5"/>
+                    <PasswordBox x:Name="NewPasswordBox" Height="30"/>
+                    <Button Content="Save Credentials" Width="155" Height="34" HorizontalAlignment="Right" Margin="0,18,0,0" Click="SaveCredentials_Click"/>
+                    <TextBlock Text="Passwords are never displayed. Changes apply only to the selected record." Foreground="#667085" Margin="0,16,0,0" TextWrapping="Wrap"/>
+                </StackPanel>
+            </TabItem>
+            <TabItem Header="Rediscover Inventory">
+                <StackPanel Margin="14">
+                    <TextBlock Text="Rediscovery uses existing discovery rules and saved credentials. Previously selected devices stay selected." TextWrapping="Wrap" Margin="0,0,0,12"/>
+                    <Button Content="Rediscover Inventory..." Width="200" Height="36" HorizontalAlignment="Left" Click="Rediscover_Click"/>
+                    <TextBlock Text="Existing monitoring selection is preserved until Save Selection. Connection tests are not launched automatically." TextWrapping="Wrap" Foreground="#667085" Margin="0,12,0,0"/>
+                </StackPanel>
+            </TabItem>
+            <TabItem Header="Test Connections">
+                <Grid Margin="14">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                    <TextBlock Text="Saved credentials and approved inventory are tested without modifying configuration." TextWrapping="Wrap"/>
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,12,0,10">
+                        <Button x:Name="RunConnectionTestsButton" Content="Run Connection Tests" Width="180" Height="34" Click="RunConnectionTests_Click"/>
+                        <TextBlock x:Name="ConnectionTestSummary" Margin="14,8,0,0" Text="Ready" Foreground="#475467"/>
+                    </StackPanel>
+                    <DataGrid x:Name="ConnectionTestGrid" Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" HeadersVisibility="Column" RowHeaderWidth="0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Type" Binding="{Binding Type}" Width="110"/>
+                            <DataGridTextColumn Header="Device" Binding="{Binding Device}" Width="150"/>
+                            <DataGridTextColumn Header="IP / Host" Binding="{Binding Endpoint}" Width="130"/>
+                            <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="100"/>
+                            <DataGridTextColumn Header="Details" Binding="{Binding Detail}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <TextBlock Grid.Row="3" Text="Read-only checks. No inventory, credentials, monitoring selection or service state is changed." Foreground="#667085" Margin="0,10,0,0" TextWrapping="Wrap"/>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Uninstall">
+                <StackPanel Margin="14">
+                    <TextBlock Text="Remove Siztek Infrastructure Collector from this server." FontWeight="SemiBold" Margin="0,0,0,12"/>
+                    <TextBlock Text="This will stop and remove the Collector Windows Service and uninstall Configurator and Worker application files." TextWrapping="Wrap"/>
+                    <TextBlock Text="Customer configuration, credentials, inventory and logs under ProgramData are retained." Foreground="#667085" Margin="0,12,0,18" TextWrapping="Wrap"/>
+                    <Button Content="Uninstall Siztek Collector..." Width="220" Height="38" HorizontalAlignment="Left" Click="Uninstall_Click"/>
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
